@@ -29,11 +29,13 @@ design — sans or serif — the reader chose on felipeharker.org's front page.
 hark_academic/
   README.md
   AGENTS.md                   rules for coding agents (CLAUDE.md points here)
+  MODELS.md                   the Rhino model standard, and what each model holds
   render.yaml                 the Render service, recorded
   tools/
     site.mjs                  this site's address, and its running head's links
     serve.mjs                 serve site/ locally
     check.mjs                 check pages, links and published files
+    rhino/                    the model standard as code, and the scripts that build the models
   source/                     working files, git-ignored (see its README)
   site/                       published, and nothing else
     index.html                one row per project
@@ -50,12 +52,14 @@ hark_academic/
 
 | Page | Images | Working files in `source/` |
 |---|---|---|
-| `projects/living-outside-the-box.html` | `lotb-01` … `lotb-13` | the board-set PDF; the Rhino model (144 MB) |
-| `projects/dead-mall-fall.html` | `dmf-01` … `dmf-05`, `dmf-banner` | the board-set PDF |
-| `projects/collingsworth-marketplace.html` | `cmp-01` … `cmp-07` | the board-set PDF |
+| `projects/living-outside-the-box.html` | `lotb-01` … `lotb-13` | the board-set PDF; the Rhino model (100 MB), and v0.5.0 it was made from (144 MB) |
+| `projects/dead-mall-fall.html` | `dmf-01` … `dmf-05`, `dmf-banner` | the board-set PDF; the Rhino model (17 MB) |
+| `projects/collingsworth-marketplace.html` | `cmp-01` … `cmp-07` | the board-set PDF; the Rhino model (13 MB) |
 
 The board-set PDFs are not published for now, and the pages do not link
-them (`hark_web`, `planning/decisions.md`).
+them (`hark_web`, `planning/decisions.md`). The models share one standard —
+layers, materials, blocks, views — for the drawings, diagrams and renders
+to come: [`MODELS.md`](MODELS.md).
 
 ## Covers
 
@@ -123,7 +127,9 @@ node tools/check.mjs
    return, its cover is `https://academic.felipeharker.org/assets/covers/<slug>.jpg`,
    never a copy.
 6. **Working files.** Models and the board-set PDF go in `source/<slug>/`.
-   Git ignores them; back them up separately.
+   Git ignores them; back them up separately. A model is built to the
+   standard in [`MODELS.md`](MODELS.md) and saved as
+   `source/<slug>/<slug>-model.3dm`.
 7. **Check.** `node tools/serve.mjs` and look at the front page and the new
    page; then `node tools/check.mjs`.
 
