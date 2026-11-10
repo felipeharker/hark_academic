@@ -30,7 +30,9 @@ standard; the standard, the decision log and the roadmap for all four live in
    the front page is the only place to choose.
 6. **Only `site/` is published.** Models, board PDFs and design sources go in
    `source/`, which git ignores. PDFs are out of the repository for now, and
-   no page links one.
+   no page links one. Every Rhino model follows [`MODELS.md`](MODELS.md):
+   build it with the standard in `tools/rhino/`, and save it only when
+   `audit()` reports nothing.
 7. **Names.** Anything served is a URL, so it is lowercase kebab-case:
    `projects/<slug>.html`, `assets/projects/<slug>/<abbr>-NN.jpg`.
 8. **Images.** Covers: 3:2, 1500 x 1000 or smaller, JPEG. Plates: JPEG, 2000 px
