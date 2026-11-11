@@ -29,13 +29,14 @@ design — sans or serif — the reader chose on felipeharker.org's front page.
 hark_academic/
   README.md
   AGENTS.md                   rules for coding agents (CLAUDE.md points here)
-  MODELS.md                   the Rhino model standard, and what each model holds
+  MODELS.md                   the Rhino model standard, what each model holds, and the diagrams made from them
   render.yaml                 the Render service, recorded
   tools/
     site.mjs                  this site's address, and its running head's links
     serve.mjs                 serve site/ locally
     check.mjs                 check pages, links and published files
-    rhino/                    the model standard as code, and the scripts that build the models
+    rhino/                    the model standard as code, the scripts that build the models,
+                              and the diagram plates' (diagram_specs, diagram_capture, compose_plates)
   source/                     working files, git-ignored (see its README)
   site/                       published, and nothing else
     index.html                one row per project
@@ -59,7 +60,9 @@ hark_academic/
 The board-set PDFs are not published for now, and the pages do not link
 them (`hark_web`, `planning/decisions.md`). The models share one standard —
 layers, materials, blocks, views — for the drawings, diagrams and renders
-to come: [`MODELS.md`](MODELS.md).
+made from them, and each project has five diagram plates drawn from its
+model to one standard, kept in `source/` for now:
+[`MODELS.md`](MODELS.md).
 
 ## Covers
 

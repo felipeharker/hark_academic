@@ -5,7 +5,9 @@ drawings, diagrams, maps and renders made from them later look like one
 family. The models are working files: they live in `source/<slug>/`, which
 git ignores, and nothing on the site links them. This page is the standard
 and the record of what each model holds. The scripts that set the standard
-down and build the models are in [`tools/rhino/`](tools/rhino/).
+down and build the models are in [`tools/rhino/`](tools/rhino/). The first
+graphics made from them, five diagram plates per project, follow the
+standard in [Diagrams](#diagrams).
 
 The level of detail is the portfolio's: enough to show the idea of each
 project clearly — massing, structure, facades, landscape, the strategies the
@@ -195,3 +197,94 @@ blocks, metadata, location and sun come with it. Model on the standard's
 layers, add the standard views and layer states, record what was measured
 and what was estimated in the Notes, and save to
 `source/<slug>/<slug>-model.3dm` once `audit(doc)` reports nothing.
+
+## Diagrams
+
+Five plates per project, made from its model, the same five in the same
+order and drawn the same way, so the three projects read as one set:
+
+| Plate | Shows | Projection | Footer |
+|---|---|---|---|
+| `01` Site Plan | the project in its setting, the parts named | plan, north up | north arrow, graphic scale |
+| `02` Axonometric | the whole, in three dimensions, the parts named | isometric from the south-east | north arrow, "not to scale" |
+| `03` the project's organisation | programme, districts, or houses, in the diagram palette | the axonometric, or the plan | as its projection |
+| `04` Movement | how people move through it: streets, paths, walkways, lifts | the plan, or the axonometric | as its projection |
+| `05` Section | a cut through its heart | section, the direction named | graphic scale |
+
+They are working files for now, in `source/<slug>/diagrams/`: the
+3000 x 2000 master (`<abbr>-NN-<key>.png`), a 2000 x 1333 JPEG for the web
+(`<abbr>-NN-<key>.jpg`) and the raw captures they were made from
+(`capture/`). `source/diagrams-contact-sheet.png` puts all of them side by
+side for review. No page shows them yet.
+
+### The plate
+
+- **3:2, white, 120 px margins** on the 3000 px master.
+- **Head:** the project in brackets, in IBM Plex Mono capitals; the title in
+  Inter, Title Case; one sentence under it saying what the drawing argues;
+  the place and the projection at the right, in mono capitals ("SECTION,
+  LOOKING WEST"); an ink rule.
+- **Foot:** a hairline; at the left the north arrow (plans and
+  axonometrics) and the graphic scale (plans and sections: 0, u, 2u, 4u
+  feet, u the first of 5, 10, 20, 25, 50, 100, 200, 250… long enough to read),
+  or "NOT TO SCALE"; at the right the legend, one swatch per colour that is
+  on the plate, and nothing else.
+- **Callouts:** two to six. An ink dot on the thing, a straight leader, a
+  short horizontal shoulder, and the label in Inter with a white halo,
+  sentence case, a few words. Labels sit outside the drawing where there is
+  room and never run past the margins.
+- **Type** is the site's: Inter and IBM Plex Mono, read from
+  `source/fonts/` (third-party, so not committed; Segoe UI and Consolas
+  stand in without them).
+
+### The drawing
+
+- **One display mode, `HARK-DIAGRAM`:** flat colour lit from the camera,
+  edges in a darker shade of each object's colour, no isocurves, tangent
+  edges or mesh wires, white background. Every capture is 5600 px wide, so
+  line weights match from plate to plate.
+- **Colour, two passes:** each view is captured once in colour and once with
+  every object white (`HARK-DIAGRAM-LUMA`). The plate divides one by the
+  other, so every fill comes out at its own colour from any angle; an
+  axonometric keeps 15 percent of the shading so its faces read, and a plan
+  keeps none.
+- **The drawing palette:** new and reused buildings white, neighbours
+  ghosted (236, 236, 234), landscape light green, water and glazing light
+  blue, paving and terrain off-white (`DRAWING` in `diagram_capture.py`).
+- **Emphasis** uses the standard's diagram palette, `DGM 1` to `6` (blue,
+  orange, crimson, green, purple, ochre), in that order; on an emphasis
+  diagram everything else is ghosted. Networks a model draws too thin to
+  read (Dead Mall Fall's streets and trails) are drawn on the plate as
+  smooth lines in the same colours.
+- **Sections** are cut by a clipping plane made for the capture (or the
+  model's own at the boards' section). Rhino keeps what lies on the side the
+  plane's normal points to, so the camera stands on the other side, looking
+  along the normal. The cut is drawn in one poché, (40, 40, 40) — the
+  legend's "Cut" — and a slice of 40 to 110 feet beyond it in elevation.
+  Living Outside the Box's terrain is drawn as a block of hillside (trimmed,
+  with sides and a base) so its axonometrics stand on ground and its
+  section fills the ground in grey, with contours every 10 feet.
+
+### Making them again
+
+The model is changed in memory only, put back after each plate, and never
+saved. In Rhino 8's script editor (Python 3), with the project's model open:
+
+```python
+HARK_ACADEMIC = r"...\hark_academic"                             # this repository, on your disk
+T = HARK_ACADEMIC + r"\tools\rhino"
+for f in ("hark_model_standard.py", "diagram_capture.py", "diagram_specs.py"):
+    exec(open(T + "\\" + f, encoding="utf-8").read())
+run_project(doc, "cmp", SPECS["cmp"],                              # "dmf", "lotb" likewise
+            HARK_ACADEMIC + r"\source\collingsworth-marketplace\diagrams\capture")
+```
+
+Then, with Python 3, numpy and Pillow:
+
+```bash
+python tools/rhino/compose_plates.py cmp dmf lotb
+```
+
+What each plate shows — view, layers, colours, callouts, legend — is plain
+data in `tools/rhino/diagram_specs.py`; a change to a plate is a change
+there, and a new project is a new entry with the same five plates.
