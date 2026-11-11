@@ -9,8 +9,12 @@ outside the site, and some are over GitHub's 100 MB limit.
                                standard); living_outside_the_box_v0.5.0.3dm (the model it was made from)
     dead-mall-fall/            board-set PDF; dead-mall-fall-model.3dm; build/ (plan data and underlay)
     collingsworth-marketplace/ board-set PDF; collingsworth-marketplace-model.3dm; build/ (plan data and underlay)
+    <slug>/diagrams/           the five diagram plates (PNG master, JPEG), and capture/, the raw views
+    diagrams-contact-sheet.png every plate side by side, for review
+    fonts/                     Inter and IBM Plex Mono (third-party), the plates' type
 
-The models are built to one standard, described in `../MODELS.md`; the
-scripts that make them, and remake `build/`, are in `../tools/rhino/`.
+The models are built to one standard, and the diagrams drawn from them to
+another, both described in `../MODELS.md`; the scripts that make them, and
+remake `build/`, are in `../tools/rhino/`.
 
 Back this folder up separately: git does not.
