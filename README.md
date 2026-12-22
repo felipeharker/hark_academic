@@ -150,16 +150,13 @@ deploys with `npx wrangler deploy` only if the check passes. Every file
 answers at its own path; `site/_redirects`, which Cloudflare reads and does
 not serve, has a folder's `index.html` answer at the folder.
 
-The site is moving from Render. Until academic.felipeharker.org is pointed at the
-Worker, Render still publishes the same folder and answers at that
-address, as the rest of this section describes; `render.yaml` goes when the
-Render service does.
+The site's address, academic.felipeharker.org, is the Worker's custom domain, set in
+[`wrangler.jsonc`](wrangler.jsonc): the deploy attaches it and keeps its DNS record. The Worker's
+workers.dev and preview addresses are off, so the site has one address. The old address, felipeharker.org/academic/, redirects
+here, path and all, from the portfolio (`hark_web`, its `_redirects`).
 
-A Render static site, `hark-academic`, deployed from `main` on every push:
-no build step, publish directory `site`. The settings are recorded in
-[`render.yaml`](render.yaml).
-
-Its address is academic.felipeharker.org, the service's custom domain: a
-Porkbun CNAME to hark-academic.onrender.com, an address Render no longer
-serves (Render Subdomain: Disabled), so the site has one address. The old address, felipeharker.org/academic/, redirects
-here, path and all, from `hark-site`, the portfolio's Render service.
+The site was on Render until 2026-12-22. The Render static site `hark-academic`
+is still there, recorded in [`render.yaml`](render.yaml), and still builds from `main`, but no
+visitor reaches it: the name points at Cloudflare, and the service's
+onrender.com address is off.
+`render.yaml` goes when the service is removed.
