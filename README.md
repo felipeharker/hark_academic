@@ -31,7 +31,6 @@ hark_academic/
   AGENTS.md                   rules for coding agents (CLAUDE.md points here)
   MODELS.md                   the Rhino model standard, what each model holds, and the diagrams made from them
   wrangler.jsonc              the Cloudflare Worker that publishes site/
-  render.yaml                 the Render service, recorded
   tools/
     site.mjs                  this site's address, and its running head's links
     serve.mjs                 serve site/ locally
@@ -155,8 +154,5 @@ The site's address, academic.felipeharker.org, is the Worker's custom domain, se
 workers.dev and preview addresses are off, so the site has one address. The old address, felipeharker.org/academic/, redirects
 here, path and all, from the portfolio (`hark_web`, its `_redirects`).
 
-The site was on Render until 2026-12-22. The Render static site `hark-academic`
-is still there, recorded in [`render.yaml`](render.yaml), and still builds from `main`, but no
-visitor reaches it: the name points at Cloudflare, and the service's
-onrender.com address is off.
-`render.yaml` goes when the service is removed.
+The site was on Render until 2026-12-22. Its Render static site, `hark-academic`, was
+removed that day, and `render.yaml` with it.
