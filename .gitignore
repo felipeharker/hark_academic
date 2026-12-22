@@ -39,3 +39,5 @@ out/
 # except its README.
 source/**
 !source/README.md
+# Wrangler's local state (wrangler dev)
+.wrangler/
